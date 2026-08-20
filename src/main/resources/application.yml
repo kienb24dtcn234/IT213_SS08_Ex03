@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: rag-defensive-retrieval
+
+  datasource:
+    # PostgreSQL có cài extension pgvector (ví dụ Supabase)
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  ai:
+    openai:
+      base-url: https://openrouter.ai/api
+      api-key: ${OPENROUTER_API_KEY}
+      chat:
+        options:
+          model: google/gemini-2.0-flash-001
+          temperature: 0.2
+      embedding:
+        options:
+          model: text-embedding-3-small
+    vectorstore:
+      pgvector:
+        table-name: vector_store
+        dimension: 1536
+        distance-type: COSINE
+        initialize-schema: true
+
+# Cấu hình động cho lập trình phòng thủ RAG
+rag:
+  similarity-threshold: 0.75
+  top-k: 3
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.rikkei.ragdefensive: INFO
